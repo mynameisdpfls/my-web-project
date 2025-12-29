@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+cursor: pointer;
+background: #4d6dff;
+color: white;
+transition: 0.2s;
+}
+
+
+button:hover { background: #3655ff; }
+
+
+#quoteBox {
+font-size: 1.3rem;
+font-weight: bold;
+margin-top: 1rem;
+color: #444;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🌟 인터랙티브 감성 웹 페이지</h1>
+<p>HTML, CSS, JavaScript를 활용한 기말 프로젝트 예시</p>
+</header>
+
+
+<div class="container">
+<div class="card">
+<h2>🎨 오늘의 랜덤 감성 문구</h2>
+<p>버튼을 누르면 랜덤으로 힐링되는 메시지가 나타납니다.</p>
+<button onclick="randomQuote()">문구 생성하기</button>
+<div id="quoteBox"></div>
+</div>
+
+
+<div class="card">
+<h2>🌈 배경 색상 바꾸기</h2>
+<p>아래 버튼을 누르면 사이트의 분위기가 바뀝니다.</p>
+<button onclick="changeBackground()">배경 변경</button>
+</div>
+
+
+<div class="card">
+<h2>📝 간단한 메모 저장</h2>
+<p>브라우저 LocalStorage를 활용한 간단 메모 기능입니다.</p>
+<textarea id="memo" rows="5" style="width:100%; border-radius:10px; padding:10px;"></textarea>
+<br /><br />
+<button onclick="saveMemo()">메모 저장</button>
+<button onclick="loadMemo()" style="background:#666">불러오기</button>
+</div>
+</div>
+
+
+<script>
+const quotes = [
+"오늘도 충분히 잘하고 있어요 🌿",
+"천천히 가도 괜찮아요. 중요한 건 멈추지 않는 것 ✨",
+"당신의 노력은 분명 빛날 거예요 💫",
+"지금 이 순간도 소중한 시간이에요 🌼",
+"포기하지 않는 당신이 제일 멋져요 💙"
+];
+
+
+function randomQuote() {
+const box = document.getElementById("quoteBox");
+const pick = quotes[Math.floor(Math.random() * quotes.length)];
+box.textContent = pick;
+}
+
+
+function changeBackground() {
+const colors = [
+"#fff0f6", "#e8faff", "#f3ffe6", "#f0e6ff", "#ffe9e3"
+];
+document.body.style.background = colors[Math.floor(Math.random() * colors.length)];
+}
+
+
+function saveMemo() {
+const memo = document.getElementById("memo").value;
+localStorage.setItem("userMemo", memo);
+alert("메모가 저장되었습니다!");
+}
+
+
+function loadMemo() {
+const memo = localStorage.getItem("userMemo") || "";
+document.getElementById("memo").value = memo;
+alert("메모를 불러왔습니다.");
+}
+</script>
+</body>
+</html>
